@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style>
+<title>C &amp; C++ Practicals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky index rail on the left, one long column of question → code entries on the right; stacks on phones */
+:root {
+  --bg: #f3f5f9; --surface: #ffffff; --fg: #17203a; --muted: #5b6684; --line: #d9deea;
+  --accent: #2f4dbf; --cpp: #a03a7a; --code-bg: #fbfcfe;
+  --k: #2f4dbf; --s: #2b7a4b; --n: #b0551b; --c: #8a93a8; --t: #a03a7a; --p: #7a4fbf;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1424; --surface: #161d31; --fg: #e4e8f4; --muted: #96a0bc; --line: #29324b;
+  --accent: #8ea4ff; --cpp: #f08cc9; --code-bg: #121a2c;
+  --k: #8ea4ff; --s: #7fd39b; --n: #f2a46b; --c: #6d7895; --t: #f08cc9; --p: #c3a5ff; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1424; --surface: #161d31; --fg: #e4e8f4; --muted: #96a0bc; --line: #29324b;
+  --accent: #8ea4ff; --cpp: #f08cc9; --code-bg: #121a2c;
+  --k: #8ea4ff; --s: #7fd39b; --n: #f2a46b; --c: #6d7895; --t: #f08cc9; --p: #c3a5ff; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55 }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+header.top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 28px }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1; margin: 0; letter-spacing: -0.02em; text-wrap: balance }
+h1 .pp { color: var(--cpp) }
+h1 .c { color: var(--accent) }
+.sub { color: var(--muted); margin: 10px 0 0; max-width: 60ch }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.search { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); width: 240px; max-width: 100% }
+.search:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.toggle { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer; user-select: none }
+.toggle input { accent-color: var(--accent); width: 16px; height: 16px }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: start }
+nav.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); max-height: calc(100vh - 32px); overflow-y: auto; font-size: 13.5px; padding-right: 4px }
+.rail h3 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 18px 0 6px; font-weight: 500 }
+.rail h3:first-child { margin-top: 0 }
+.rail .asg { font-weight: 600; margin: 10px 0 2px }
+.rail a { display: block; color: var(--muted); text-decoration: none; padding: 3px 8px; border-radius: 6px; line-height: 1.35 }
+.rail a:hover { background: var(--surface); color: var(--fg) }
+.rail a.on { color: var(--accent); background: var(--surface) }
+.rail a span { font-family: var(--mono); font-size: 11.5px; margin-right: 6px }
+main { min-width: 0 }
+.langhead { font-family: var(--display); font-weight: 800; font-size: 1.7rem; margin: 8px 0 4px; display: flex; gap: 12px; align-items: baseline }
+.langhead small { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--muted) }
+.asghead { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 34px 0 14px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
+.asghead .num { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .06em; text-transform: uppercase }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 18px; overflow: hidden; scroll-margin-top: 16px }
+.qtop { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px 14px }
+.qid { flex: none; font-family: var(--mono); font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 6px; color: var(--accent); border: 1px solid currentColor; margin-top: 2px }
+.q.cpp .qid { color: var(--cpp) }
+.qtext { flex: 1; min-width: 0; font-size: 1.02rem; font-weight: 500; margin: 0; text-wrap: pretty }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 10px 6px 18px; border-top: 1px solid var(--line); background: var(--code-bg); font-family: var(--mono); font-size: 12px; color: var(--muted) }
+.bar .btns { display: flex; gap: 6px }
+.bar button { font: 500 12px var(--mono); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer }
+.bar button:hover { border-color: var(--accent); color: var(--accent) }
+.code { margin: 0; overflow-x: auto; background: var(--code-bg); border-top: 1px solid var(--line); padding: 14px 0; font: 13.5px/1.6 var(--mono); tab-size: 4 }
+.code code { display: block; counter-reset: ln; min-width: max-content }
+.code .ln { display: block; padding: 0 18px 0 0 }
+.code .ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 3.2em; padding-right: 1em; text-align: right; color: var(--c); opacity: .7; user-select: none }
+.hidden-code { display: none }
+.q.reveal .hidden-code { display: block }
+.tk-k { color: var(--k); font-weight: 500 } .tk-s { color: var(--s) } .tk-n { color: var(--n) } .tk-c { color: var(--c); font-style: italic } .tk-t { color: var(--t) } .tk-p { color: var(--p) }
+.empty { color: var(--muted); padding: 40px 0; text-align: center }
+.foot { margin-top: 40px; color: var(--muted); font-size: 13px }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr) }
+  nav.rail { display: none }
+  .search { width: 100% }
+  .controls { width: 100% }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+</style>
+
+</head><body><div class="wrap">
+  <header class="top">
+    <div>
+      <h1><span class="c">C</span> &amp; <span class="pp">C++</span> Practicals</h1>
+      <p class="sub">All 25 programs from the practical assignment list. Read each question, try it yourself, then check the code.</p>
+    </div>
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="Search questions…" aria-label="Search questions">
+      <label class="toggle"><input id="practice" type="checkbox"> Practice mode (hide code)</label>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="rail" id="rail" aria-label="Questions"></nav>
+    <main id="main"></main>
+  </div>
+  <p class="foot">Every program compiles with gcc / g++ without warnings.</p>
+</div>
+
+<script>
+const DATA = [{"num": 1, "title": "Basic Programs", "lang": "C", "qs": [{"num": "Q1", "title": "Program to convert temperature from Celsius to Fahrenheit and Kelvin", "code": "#include <stdio.h>\n\nint main() {\n    float c, f, k;\n\n    printf(\"Enter temperature in Celsius: \");\n    scanf(\"%f\", &c);\n\n    f = (c * 9 / 5) + 32;\n    k = c + 273.15;\n\n    printf(\"Fahrenheit = %.2f\\n\", f);\n    printf(\"Kelvin = %.2f\\n\", k);\n\n    return 0;\n}"}, {"num": "Q2", "title": "Program to identify smallest and largest integer among five integers", "code": "#include <stdio.h>\n\nint main() {\n    int a[5], i, small, large;\n\n    printf(\"Enter five integers:\\n\");\n\n    for(i = 0; i < 5; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n\n    small = large = a[0];\n\n    for(i = 1; i < 5; i++) {\n        if(a[i] < small)\n            small = a[i];\n\n        if(a[i] > large)\n            large = a[i];\n    }\n\n    printf(\"Smallest = %d\\n\", small);\n    printf(\"Largest = %d\\n\", large);\n\n    return 0;\n}"}, {"num": "Q3", "title": "Program to determine whether a number is positive, negative or zero", "code": "#include <stdio.h>\n\nint main() {\n    int n;\n\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n\n    if(n > 0)\n        printf(\"Positive number\");\n    else if(n < 0)\n        printf(\"Negative number\");\n    else\n        printf(\"Zero\");\n\n    return 0;\n}"}]}, {"num": 2, "title": "Matrix Operations", "lang": "C", "qs": [{"num": "Q1", "title": "Program to accept and display a matrix", "code": "#include <stdio.h>\n\nint main() {\n    int a[10][10], r, c, i, j;\n\n    printf(\"Enter rows and columns: \");\n    scanf(\"%d%d\", &r, &c);\n\n    printf(\"Enter matrix elements:\\n\");\n\n    for(i = 0; i < r; i++) {\n        for(j = 0; j < c; j++) {\n            scanf(\"%d\", &a[i][j]);\n        }\n    }\n\n    printf(\"Matrix is:\\n\");\n\n    for(i = 0; i < r; i++) {\n        for(j = 0; j < c; j++) {\n            printf(\"%d \", a[i][j]);\n        }\n        printf(\"\\n\");\n    }\n\n    return 0;\n}"}, {"num": "Q2", "title": "Program to add two matrices", "code": "#include <stdio.h>\n\nint main() {\n    int a[10][10], b[10][10], sum[10][10];\n    int r, c, i, j;\n\n    printf(\"Enter rows and columns: \");\n    scanf(\"%d%d\", &r, &c);\n\n    printf(\"Enter first matrix:\\n\");\n    for(i = 0; i < r; i++)\n        for(j = 0; j < c; j++)\n        scanf(\"%d\", &a[i][j]);\n\n    printf(\"Enter second matrix:\\n\");\n    for(i = 0; i < r; i++)\n        for(j = 0; j < c; j++)\n        scanf(\"%d\", &b[i][j]);\n\n    for(i = 0; i < r; i++)\n        for(j = 0; j < c; j++)\n        sum[i][j] = a[i][j] + b[i][j];\n\n    printf(\"Addition:\\n\");\n    for(i = 0; i < r; i++) {\n        for(j = 0; j < c; j++)\n            printf(\"%d \", sum[i][j]);\n\n        printf(\"\\n\");\n    }\n\n    return 0;\n}"}, {"num": "Q3", "title": "Program to multiply two matrices", "code": "#include <stdio.h>\n\nint main() {\n    int a[10][10], b[10][10], mul[10][10];\n    int r1, c1, r2, c2, i, j, k;\n\n    printf(\"Enter rows and columns of first matrix: \");\n    scanf(\"%d%d\", &r1, &c1);\n\n    printf(\"Enter rows and columns of second matrix: \");\n    scanf(\"%d%d\", &r2, &c2);\n\n    if(c1 != r2) {\n        printf(\"Multiplication not possible\");\n        return 0;\n    }\n\n    printf(\"Enter first matrix:\\n\");\n    for(i = 0; i < r1; i++)\n        for(j = 0; j < c1; j++)\n        scanf(\"%d\", &a[i][j]);\n\n    printf(\"Enter second matrix:\\n\");\n    for(i = 0; i < r2; i++)\n        for(j = 0; j < c2; j++)\n        scanf(\"%d\", &b[i][j]);\n\n    for(i = 0; i < r1; i++) {\n        for(j = 0; j < c2; j++) {\n            mul[i][j] = 0;\n\n            for(k = 0; k < c1; k++) {\n                mul[i][j] += a[i][k] * b[k][j];\n            }\n        }\n    }\n\n    printf(\"Multiplication:\\n\");\n    for(i = 0; i < r1; i++) {\n        for(j = 0; j < c2; j++)\n            printf(\"%d \", mul[i][j]);\n\n        printf(\"\\n\");\n    }\n\n    return 0;\n}"}, {"num": "Q4", "title": "Program to find the transpose of a matrix", "code": "#include <stdio.h>\n\nint main() {\n    int a[10][10], r, c, i, j;\n\n    printf(\"Enter rows and columns: \");\n    scanf(\"%d%d\", &r, &c);\n\n    printf(\"Enter matrix elements:\\n\");\n    for(i = 0; i < r; i++)\n        for(j = 0; j < c; j++)\n        scanf(\"%d\", &a[i][j]);\n\n    printf(\"Transpose:\\n\");\n\n    for(i = 0; i < c; i++) {\n        for(j = 0; j < r; j++) {\n            printf(\"%d \", a[j][i]);\n        }\n        printf(\"\\n\");\n    }\n\n    return 0;\n}"}]}, {"num": 3, "title": "String Operations", "lang": "C", "qs": [{"num": "Q1", "title": "Program to find the length of a string", "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char str[100];\n\n    printf(\"Enter a string: \");\n    scanf(\"%99s\", str);\n\n    printf(\"Length = %lu\", (unsigned long)strlen(str));\n\n    return 0;\n}"}, {"num": "Q2", "title": "Program to copy a string", "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char str1[100], str2[100];\n\n    printf(\"Enter a string: \");\n    scanf(\"%99s\", str1);\n\n    strcpy(str2, str1);\n\n    printf(\"Copied string = %s\", str2);\n\n    return 0;\n}"}, {"num": "Q3", "title": "Program to concatenate strings", "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char str1[200], str2[100];\n\n    printf(\"Enter first string: \");\n    scanf(\"%99s\", str1);\n\n    printf(\"Enter second string: \");\n    scanf(\"%99s\", str2);\n\n    strcat(str1, str2);\n\n    printf(\"Concatenated string = %s\", str1);\n\n    return 0;\n}"}, {"num": "Q4", "title": "Program to compare two strings", "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char str1[100], str2[100];\n\n    printf(\"Enter first string: \");\n    scanf(\"%99s\", str1);\n\n    printf(\"Enter second string: \");\n    scanf(\"%99s\", str2);\n\n    if(strcmp(str1, str2) == 0)\n        printf(\"Strings are equal\");\n    else\n        printf(\"Strings are not equal\");\n\n    return 0;\n}"}, {"num": "Q5", "title": "Program to reverse a string", "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char str[100], temp;\n    int i, len;\n\n    printf(\"Enter a string: \");\n    scanf(\"%99s\", str);\n\n    len = strlen(str);\n\n    for(i = 0; i < len / 2; i++) {\n        temp = str[i];\n        str[i] = str[len - i - 1];\n        str[len - i - 1] = temp;\n    }\n\n    printf(\"Reversed string = %s\", str);\n\n    return 0;\n}"}]}, {"num": 4, "title": "Functions and Recursion", "lang": "C", "qs": [{"num": "Q1", "title": "Program to find factorial without using recursive functions", "code": "#include <stdio.h>\n\nint main() {\n    int n, i;\n    long long fact = 1;\n\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n\n    if(n < 0) {\n        printf(\"Factorial not possible\");\n        return 0;\n    }\n\n    for(i = 1; i <= n; i++) {\n        fact = fact * i;\n    }\n\n    printf(\"Factorial = %lld\", fact);\n\n    return 0;\n}"}, {"num": "Q2", "title": "Program to find Fibonacci series without using recursive functions", "code": "#include <stdio.h>\n\nint main() {\n    int n, i, a = 0, b = 1, c;\n\n    printf(\"Enter number of terms: \");\n    scanf(\"%d\", &n);\n\n    for(i = 1; i <= n; i++) {\n        printf(\"%d \", a);\n\n        c = a + b;\n        a = b;\n        b = c;\n    }\n\n    return 0;\n}"}, {"num": "Q3", "title": "Program to find factorial using recursive functions", "code": "#include <stdio.h>\n\nlong long factorial(int n) {\n    if(n == 0 || n == 1)\n        return 1;\n\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n\n    if(n < 0)\n        printf(\"Factorial not possible\");\n    else\n        printf(\"Factorial = %lld\", factorial(n));\n\n    return 0;\n}"}, {"num": "Q4", "title": "Program to find Fibonacci series using recursive functions", "code": "#include <stdio.h>\n\nint fibonacci(int n) {\n    if(n == 0)\n        return 0;\n\n    if(n == 1)\n        return 1;\n\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}\n\nint main() {\n    int n, i;\n\n    printf(\"Enter number of terms: \");\n    scanf(\"%d\", &n);\n\n    for(i = 0; i < n; i++) {\n        printf(\"%d \", fibonacci(i));\n    }\n\n    return 0;\n}"}]}, {"num": 5, "title": "Pointers", "lang": "C", "qs": [{"num": "Q1", "title": "Program to display notations with pointers", "code": "#include <stdio.h>\n\nint main() {\n    int a = 10;\n    int *p;\n\n    p = &a;\n\n    printf(\"Value of a = %d\\n\", a);\n    printf(\"Address of a = %p\\n\", (void*)&a);\n    printf(\"Value of p = %p\\n\", (void*)p);\n    printf(\"Value using pointer = %d\\n\", *p);\n\n    *p = 20;\n\n    printf(\"Modified value of a = %d\\n\", a);\n\n    return 0;\n}"}, {"num": "Q2", "title": "Program to arrange names in ascending order", "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char name[5][30], temp[30];\n    int i, j;\n\n    printf(\"Enter five names:\\n\");\n\n    for(i = 0; i < 5; i++) {\n        scanf(\"%29s\", name[i]);\n    }\n\n    for(i = 0; i < 4; i++) {\n        for(j = i + 1; j < 5; j++) {\n            if(strcmp(name[i], name[j]) > 0) {\n                strcpy(temp, name[i]);\n                strcpy(name[i], name[j]);\n                strcpy(name[j], temp);\n            }\n        }\n    }\n\n    printf(\"Names in ascending order:\\n\");\n\n    for(i = 0; i < 5; i++) {\n        printf(\"%s\\n\", name[i]);\n    }\n\n    return 0;\n}"}]}, {"num": 6, "title": "Structures, File Handling and Union", "lang": "C", "qs": [{"num": "Q1", "title": "Program to store, display and search employee details with structures and file handling", "code": "#include <stdio.h>\n\nstruct Employee {\n    int id;\n    char name[30];\n    float salary;\n};\n\nint main() {\n    struct Employee e;\n    FILE *fp;\n    int n, i, search, found = 0;\n\n    fp = fopen(\"employee.txt\", \"w\");\n\n    printf(\"Enter number of employees: \");\n    scanf(\"%d\", &n);\n\n    for(i = 0; i < n; i++) {\n        printf(\"Enter ID, Name and Salary: \");\n        scanf(\"%d %29s %f\", &e.id, e.name, &e.salary);\n\n        fprintf(fp, \"%d %s %.2f\\n\", e.id, e.name, e.salary);\n    }\n\n    fclose(fp);\n\n    fp = fopen(\"employee.txt\", \"r\");\n\n    printf(\"\\nEmployee Details:\\n\");\n\n    while(fscanf(fp, \"%d %29s %f\", &e.id, e.name, &e.salary) == 3) {\n        printf(\"%d %s %.2f\\n\", e.id, e.name, e.salary);\n    }\n\n    fclose(fp);\n\n    printf(\"\\nEnter Employee ID to search: \");\n    scanf(\"%d\", &search);\n\n    fp = fopen(\"employee.txt\", \"r\");\n\n    while(fscanf(fp, \"%d %29s %f\", &e.id, e.name, &e.salary) == 3) {\n        if(e.id == search) {\n            printf(\"Employee Found!\\n\");\n            printf(\"ID: %d\\nName: %s\\nSalary: %.2f\",\n            e.id, e.name, e.salary);\n            found = 1;\n            break;\n        }\n    }\n\n    if(!found)\n        printf(\"Employee not found\");\n\n    fclose(fp);\n\n    return 0;\n}"}, {"num": "Q2", "title": "Program to create union data to demonstrate memory sharing", "code": "#include <stdio.h>\n\nunion Data {\n    int i;\n    float f;\n    char ch;\n};\n\nint main() {\n    union Data d;\n\n    d.i = 10;\n    printf(\"Integer = %d\\n\", d.i);\n\n    d.f = 20.5;\n    printf(\"Float = %.2f\\n\", d.f);\n\n    d.ch = 'A';\n    printf(\"Character = %c\\n\", d.ch);\n\n    printf(\"Size of union = %lu bytes\",\n    (unsigned long)sizeof(d));\n\n    return 0;\n}"}]}, {"num": 7, "title": "Classes and Objects", "lang": "C++", "qs": [{"num": "Q1", "title": "Program to take name, roll number and marks of students from the user and display them", "code": "#include <iostream>\nusing namespace std;\n\nclass Student {\n    string name;\n    int roll;\n    float marks;\n\npublic:\n    void accept() {\n        cout << \"Enter name: \";\n        cin >> name;\n\n        cout << \"Enter roll number: \";\n        cin >> roll;\n\n        cout << \"Enter marks: \";\n        cin >> marks;\n    }\n\n    void display() {\n        cout << \"\\nStudent Details\\n\";\n        cout << \"Name: \" << name << endl;\n        cout << \"Roll Number: \" << roll << endl;\n        cout << \"Marks: \" << marks << endl;\n    }\n};\n\nint main() {\n    Student s;\n\n    s.accept();\n    s.display();\n\n    return 0;\n}"}]}, {"num": 8, "title": "Inheritance", "lang": "C++", "qs": [{"num": "Q1", "title": "Program to display details of an object using single inheritance", "code": "#include <iostream>\nusing namespace std;\n\nclass Person {\nprotected:\n    string name;\n    int age;\n\npublic:\n    void accept() {\n        cout << \"Enter name: \";\n        cin >> name;\n\n        cout << \"Enter age: \";\n        cin >> age;\n    }\n};\n\nclass Student : public Person {\n    int roll;\n\npublic:\n    void acceptStudent() {\n        accept();\n\n        cout << \"Enter roll number: \";\n        cin >> roll;\n    }\n\n    void display() {\n        cout << \"\\nStudent Details\\n\";\n        cout << \"Name: \" << name << endl;\n        cout << \"Age: \" << age << endl;\n        cout << \"Roll Number: \" << roll << endl;\n    }\n};\n\nint main() {\n    Student s;\n\n    s.acceptStudent();\n    s.display();\n\n    return 0;\n}"}, {"num": "Q2", "title": "Program to display details of an object using multilevel inheritance", "code": "#include <iostream>\nusing namespace std;\n\nclass Person {\nprotected:\n    string name;\n\npublic:\n    void getName() {\n        cout << \"Enter name: \";\n        cin >> name;\n    }\n};\n\nclass Student : public Person {\nprotected:\n    int roll;\n\npublic:\n    void getRoll() {\n        cout << \"Enter roll number: \";\n        cin >> roll;\n    }\n};\n\nclass Result : public Student {\n    float marks;\n\npublic:\n    void getMarks() {\n        cout << \"Enter marks: \";\n        cin >> marks;\n    }\n\n    void display() {\n        cout << \"\\nStudent Details\\n\";\n        cout << \"Name: \" << name << endl;\n        cout << \"Roll Number: \" << roll << endl;\n        cout << \"Marks: \" << marks << endl;\n    }\n};\n\nint main() {\n    Result r;\n\n    r.getName();\n    r.getRoll();\n    r.getMarks();\n    r.display();\n\n    return 0;\n}"}]}, {"num": 9, "title": "Exception Handling", "lang": "C++", "qs": [{"num": "Q1", "title": "Program to handle different exceptions with multiple catch blocks", "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n\n    cout << \"Enter two numbers: \";\n    cin >> a >> b;\n\n    try {\n        if(b == 0)\n            throw b;\n\n        if(a < 0)\n            throw 'N';\n\n        cout << \"Division = \" << (float)a / b << endl;\n    }\n\n    catch(int x) {\n        cout << \"Exception: Division by zero\";\n    }\n\n    catch(char x) {\n        cout << \"Exception: Negative number\";\n    }\n\n    catch(...) {\n        cout << \"Unknown exception\";\n    }\n\n    return 0;\n}"}]}, {"num": 10, "title": "Templates", "lang": "C++", "qs": [{"num": "Q1", "title": "Program to create a template class that supports push(), pop(), peek() and isEmpty() operations", "code": "#include <iostream>\nusing namespace std;\n\ntemplate <class T>\nclass Stack {\n    T arr[100];\n    int top;\n\npublic:\n    Stack() {\n        top = -1;\n    }\n\n    void push(T x) {\n        if(top == 99) {\n            cout << \"Stack Overflow\\n\";\n        }\n        else {\n            arr[++top] = x;\n            cout << x << \" pushed\\n\";\n        }\n    }\n\n    void pop() {\n        if(isEmpty()) {\n            cout << \"Stack Underflow\\n\";\n        }\n        else {\n            cout << \"Popped: \" << arr[top--] << endl;\n        }\n    }\n\n    void peek() {\n        if(isEmpty()) {\n            cout << \"Stack is empty\\n\";\n        }\n        else {\n            cout << \"Top element: \" << arr[top] << endl;\n        }\n    }\n\n    bool isEmpty() {\n        return top == -1;\n    }\n};\n\nint main() {\n    Stack<int> s;\n\n    s.push(10);\n    s.push(20);\n    s.push(30);\n\n    s.peek();\n\n    s.pop();\n\n    s.peek();\n\n    if(s.isEmpty())\n        cout << \"Stack is empty\";\n    else\n        cout << \"Stack is not empty\";\n\n    return 0;\n}"}]}];
+const KW = new Set("int float double char long short unsigned signed void return if else for while do break continue struct union typedef sizeof const static class public private protected template try catch throw using namespace bool true false new delete this".split(" "));
+const TY = new Set("FILE string cout cin endl std Stack Student Person Result Employee Data T".split(" "));
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function hl(line) {
+  if (/^\s*#/.test(line)) return '<span class="tk-p">' + esc(line) + '</span>';
+  const re = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\/\/.*$)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(line))) {
+    out += esc(line.slice(last, m.index));
+    const t = m[0];
+    if (m[1]) out += '<span class="tk-s">' + esc(t) + '</span>';
+    else if (m[2]) out += '<span class="tk-c">' + esc(t) + '</span>';
+    else if (m[3]) out += '<span class="tk-n">' + t + '</span>';
+    else if (KW.has(t)) out += '<span class="tk-k">' + t + '</span>';
+    else if (TY.has(t)) out += '<span class="tk-t">' + t + '</span>';
+    else out += t;
+    last = re.lastIndex;
+  }
+  return out + esc(line.slice(last));
+}
+const main = document.getElementById("main"), rail = document.getElementById("rail");
+let langSeen = null, html = "", nav = "";
+for (const a of DATA) {
+  if (a.lang !== langSeen) {
+    langSeen = a.lang;
+    const n = DATA.filter(x => x.lang === a.lang).reduce((s, x) => s + x.qs.length, 0);
+    html += `<h2 class="langhead" data-lang="${a.lang}">${a.lang} Language <small>${n} programs</small></h2>`;
+    nav += `<h3>${a.lang} Language</h3>`;
+  }
+  html += `<div class="asghead" data-asg="${a.num}"><span class="num">Assignment ${a.num}</span>${esc(a.title)}</div>`;
+  nav += `<div class="asg">${a.num}. ${esc(a.title)}</div>`;
+  for (const q of a.qs) {
+    const id = `a${a.num}-${q.num.toLowerCase()}`;
+    const file = (a.lang === "C" ? "c" : "cpp");
+    const lines = q.code.split("\n").map(l => `<span class="ln">${hl(l) || " "}</span>`).join("");
+    html += `<article class="q ${file}" id="${id}" data-asg="${a.num}" data-text="${esc((a.title + " " + q.title).toLowerCase())}">
+      <div class="qtop"><span class="qid">${a.num}.${q.num.slice(1)}</span><h3 class="qtext">${esc(q.title)}</h3></div>
+      <div class="bar"><span>${id}.${file}</span><div class="btns">
+        <button type="button" class="show">Hide code</button>
+        <button type="button" class="copy">Copy</button></div></div>
+      <pre class="code"><code>${lines}</code></pre>
+    </article>`;
+    nav += `<a href="#${id}" data-for="${id}"><span>${q.num}</span>${esc(q.title.replace(/^Program to /, ""))}</a>`;
+  }
+}
+main.innerHTML = html + '<p class="empty" id="empty" hidden>No question matches that search.</p>';
+rail.innerHTML = nav;
+
+const codeOf = id => DATA.flatMap(a => a.qs.map(q => [`a${a.num}-${q.num.toLowerCase()}`, q.code])).find(x => x[0] === id)[1];
+function setShown(card, shown) {
+  card.querySelector("pre").hidden = !shown;
+  card.querySelector(".show").textContent = shown ? "Hide code" : "Show code";
+}
+main.addEventListener("click", async e => {
+  const card = e.target.closest(".q"); if (!card) return;
+  if (e.target.classList.contains("show")) setShown(card, card.querySelector("pre").hidden);
+  if (e.target.classList.contains("copy")) {
+    const btn = e.target;
+    try { await navigator.clipboard.writeText(codeOf(card.id)); btn.textContent = "Copied"; }
+    catch { const r = document.createRange(); r.selectNodeContents(card.querySelector("code"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected, press Ctrl+C"; }
+    setTimeout(() => btn.textContent = "Copy", 1800);
+  }
+});
+const practice = document.getElementById("practice");
+function applyPractice() {
+  document.querySelectorAll(".q").forEach(c => setShown(c, !practice.checked));
+  try { localStorage.setItem("practice", practice.checked ? "1" : "0"); } catch {}
+}
+try { practice.checked = localStorage.getItem("practice") === "1"; } catch {}
+practice.addEventListener("change", applyPractice); applyPractice();
+
+document.getElementById("search").addEventListener("input", e => {
+  const term = e.target.value.trim().toLowerCase();
+  let any = 0;
+  document.querySelectorAll(".q").forEach(c => { const ok = !term || c.dataset.text.includes(term); c.hidden = !ok; any += ok; });
+  document.querySelectorAll(".asghead").forEach(h => h.hidden = ![...document.querySelectorAll(`.q[data-asg="${h.dataset.asg}"]`)].some(c => !c.hidden));
+  document.querySelectorAll(".langhead").forEach(h => {
+    const nums = DATA.filter(a => a.lang === h.dataset.lang).map(a => a.num);
+    h.hidden = !nums.some(n => [...document.querySelectorAll(`.q[data-asg="${n}"]`)].some(c => !c.hidden));
+  });
+  document.getElementById("empty").hidden = !!any;
+});
+
+const links = [...rail.querySelectorAll("a")];
+const io = new IntersectionObserver(entries => {
+  for (const en of entries) if (en.isIntersecting) {
+    links.forEach(l => l.classList.toggle("on", l.dataset.for === en.target.id));
+  }
+}, { rootMargin: "-10% 0px -80% 0px" });
+document.querySelectorAll(".q").forEach(c => io.observe(c));
+</script>
+</body></html>
